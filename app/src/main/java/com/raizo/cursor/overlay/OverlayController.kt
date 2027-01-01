@@ -148,7 +148,7 @@ class OverlayController(private val service: RaizoAccessibilityService) {
     private fun addFab() {
         fabParams = params(dp(56), dp(56), touchable = true)
         fabView = compose {
-            ParentButton(fabOpen, actions, onToggle = { setFabOpen(!fabOpen) }, onAction = ::run)
+            ParentButton(fabOpen, actions, onToggle = { updateFabOpen(!fabOpen) }, onAction = ::run)
         }
         positionFab()
         wm.addView(fabView, fabParams)
@@ -169,7 +169,7 @@ class OverlayController(private val service: RaizoAccessibilityService) {
         wm.updateViewLayout(view, fabParams)
     }
 
-    private fun setFabOpen(value: Boolean) {
+    private fun updateFabOpen(value: Boolean) {
         fabOpen = value
         placeFab()
     }
@@ -177,7 +177,7 @@ class OverlayController(private val service: RaizoAccessibilityService) {
     private fun run(action: PadAction) {
         fabView?.post {
             if (!isShowing) return@post
-            setFabOpen(false)
+            updateFabOpen(false)
             when (action.global) {
                 0 -> setCollapsed(!collapsed)
                 -1 -> service.startActivity(
